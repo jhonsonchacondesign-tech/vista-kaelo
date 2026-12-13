@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vista Kaelo · Video para compradores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* Bazar Francés · video para inquilinos. Escenas de pantalla completa; modo video con voz, subtítulos y capítulos. */
+:root{
+  --cal:#F2E9DC; --noche:#1F2A24; --noche2:#2A3830; --ink:#2A2420; --hueso:#F7F0E6;
+  --terracota:#B5552D; --ocre:#C9923A; --olivo:#6E7B45; --mar:#2D6B85; --oro:#F0B866;
+  --f-d:"Fraunces","Iowan Old Style",Georgia,serif; --f-t:"Figtree","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:clamp(16px,1.1vw,22px)}
+body{margin:0;background:var(--cal);color:var(--ink);font-family:var(--f-t);font-size:1rem;line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--f-d);font-weight:300;margin:0;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+img{max-width:100%;display:block}
+.num{font-variant-numeric:tabular-nums}
+.wrap{width:100%;max-width:72rem;margin:0 auto;padding-inline:max(24px,env(safe-area-inset-left,0px));display:grid;gap:clamp(1.2rem,3.2vh,2.4rem);position:relative;z-index:2}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ocre);outline-offset:3px}
+
+/* Cabecera */
+.top{position:fixed;z-index:40;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:.9rem max(20px,env(safe-area-inset-left,0px));pointer-events:none}
+.top a{pointer-events:auto;font:700 .9rem var(--f-t);color:var(--hueso);background:rgba(31,42,36,.78);padding:.55rem 1rem;border-radius:999px;text-decoration:none;backdrop-filter:blur(6px)}
+
+/* Escenas */
+.scene{min-height:100vh;display:flex;align-items:center;padding-block:clamp(4.5rem,9vh,6rem) clamp(9rem,17vh,11rem);position:relative;overflow:hidden}
+.scene.dark{background:var(--noche);color:var(--hueso)}
+.k{font-size:.85rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--terracota)}
+.dark .k{color:var(--ocre)}
+.big{font-size:clamp(3rem,8vw,7.2rem)}
+.mid{font-size:clamp(2.3rem,5vw,4.6rem)}
+.mid small{font-size:.42em;font-family:var(--f-t);font-weight:600;letter-spacing:0;opacity:.75}
+.say{font-size:clamp(1.1rem,1.7vw,1.45rem);max-width:52ch;opacity:.85}
+.idx{position:absolute;top:1.3rem;right:max(24px,env(safe-area-inset-right,0px));font-family:var(--f-d);font-size:1rem;opacity:.45;z-index:3}
+em.hl{font-style:italic;color:var(--terracota)}
+.dark em.hl{color:var(--oro)}
+.src{font-size:.85rem;opacity:.62;max-width:95ch}
+
+/* Animación (estado final visible en reposo) */
+.play .up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.play .d1{animation-delay:.2s}.play .d2{animation-delay:.45s}.play .d3{animation-delay:.7s}.play .d4{animation-delay:.95s}.play .d5{animation-delay:1.2s}.play .d6{animation-delay:1.45s}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.play .grow{animation:grow 1.5s .3s cubic-bezier(.2,.7,.2,1) both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.play .draw{stroke-dasharray:1400;animation:draw 2.2s .3s ease-out both}
+@keyframes draw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.play .pop{animation:pop .75s cubic-bezier(.2,1.4,.4,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.play .kb{animation:kb 14s ease-out both}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.play .kb2{animation:kb2 12s ease-out both}
+@keyframes kb2{from{transform:scale(1.12) translateX(2%)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play *{animation:none!important}}
+
+/* Portada y cierre */
+.cover .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(1.55) saturate(1.1)}
+.cover::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,22,19,.94) 0%,rgba(18,22,19,.7) 48%,rgba(18,22,19,.15) 100%),linear-gradient(0deg,rgba(18,22,19,.7) 0%,rgba(18,22,19,0) 45%)}
+.cover:not(.end) .bg{object-position:50% 40%;left:auto;width:62%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.cover.end .bg{filter:brightness(.95)}
+.cover .k{color:var(--oro)}
+.brand{font-family:var(--f-t);font-weight:500;letter-spacing:.16em;font-size:clamp(3rem,8vw,7.4rem);line-height:1}
+.tag{letter-spacing:.5em;font-weight:600;font-size:clamp(1rem,1.6vw,1.4rem);opacity:.85;border-top:3px solid var(--terracota);padding-top:1rem;width:max-content}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font:700 1.05rem var(--f-t);border-radius:999px;padding:1rem 1.6rem;border:2px solid var(--hueso);background:transparent;color:var(--hueso);cursor:pointer;text-decoration:none}
+.btn.main{background:var(--terracota);border-color:var(--terracota)}
+.btn.main:hover{background:#9b4523}
+.credit{position:absolute;right:max(24px,env(safe-area-inset-right,0px));bottom:1.2rem;z-index:2;font-size:.78rem;opacity:.7}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:.7rem;font-size:clamp(1.1rem,1.8vw,1.5rem)}
+.check li{display:flex;gap:.8rem;align-items:center}
+.check li::before{content:"✓";display:grid;place-items:center;flex:none;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--terracota);font-weight:800;font-size:1.05rem}
+.brandline{letter-spacing:.3em;font-size:.85rem;font-weight:700;opacity:.75}
+
+/* Historia */
+.htl{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;position:relative;padding-top:2.4rem}
+.htl .line{position:absolute;top:.7rem;left:0;right:0;height:4px;background:var(--terracota);border-radius:4px}
+.htl div{position:relative;display:grid;gap:.2rem;align-content:start}
+.htl div::before{content:"";position:absolute;top:-2.15rem;left:0;width:22px;height:22px;border-radius:50%;background:var(--cal);border:5px solid var(--terracota)}
+.htl b{font-family:var(--f-d);font-weight:400;font-size:clamp(1.8rem,3vw,2.8rem);color:var(--terracota);line-height:1}
+.htl strong{font-size:1.1rem}
+.htl span{font-size:.98rem;opacity:.8}
+.pic{margin:0;border-radius:22px;overflow:hidden;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic figcaption{position:absolute;left:12px;bottom:10px;font-size:.8rem;color:#fff;background:rgba(0,0,0,.5);padding:.2rem .6rem;border-radius:999px}
+.pic.wide{height:clamp(180px,27vh,300px)}
+.pic.tall{height:min(64vh,640px)}
+
+/* Columnas */
+.split2{grid-template-columns:1fr 1.05fr;align-items:center;gap:clamp(1.6rem,4vw,3.6rem)}
+.split2 .col{display:grid;gap:clamp(1rem,2.6vh,1.8rem);align-content:center}
+@media (max-width:860px){.split2,.split3,.mixwrap{grid-template-columns:1fr!important}.htl{grid-template-columns:1fr 1fr}}
+
+/* Ubicación */
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.pts li{display:grid;gap:.2rem;border-left:5px solid var(--ocre);padding-left:1rem}
+.pts b{font-family:var(--f-d);font-weight:400;font-size:1.6rem}
+.pts span{opacity:.82}
+.map{margin:0}
+.map svg{width:100%;height:auto;display:block}
+.map text{font-family:var(--f-t)}
+.w{opacity:0}
+.play .w{animation:walk 3.6s linear 3 both}
+.play .w1{animation-delay:.9s}.play .w2{animation-delay:1.5s}.play .w3{animation-delay:2.1s}.play .w4{animation-delay:2.7s}.play .w5{animation-delay:3.3s}.play .w6{animation-delay:3.9s}
+@keyframes walk{0%{transform:translate(60px,585px);opacity:0}10%{opacity:1}75%{transform:translate(370px,340px);opacity:1}100%{transform:translate(620px,262px);opacity:0}}
+.pin{cursor:pointer}
+
+/* Cifras */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2.4vw,2rem)}
+.stat{display:grid;gap:.4rem;align-content:start;border-top:5px solid var(--terracota);padding-top:.8rem}
+.stat b{font-family:var(--f-d);font-weight:300;font-size:clamp(2.6rem,5vw,4.6rem);line-height:1;color:var(--terracota);white-space:nowrap}
+.stat>span{font-size:1rem;opacity:.85}
+@media (max-width:860px){.stats{grid-template-columns:1fr 1fr}}
+.traffic{display:grid;gap:.7rem;background:rgba(127,110,90,.1);border-radius:20px;padding:1.1rem 1.4rem}
+
+/* Barras */
+.bars{display:grid;gap:.9rem}
+.bar{display:grid;grid-template-columns:minmax(140px,17rem) 1fr 9.5rem;gap:1rem;align-items:center;font-size:1.12rem}
+.bar .t{height:30px;background:rgba(127,110,90,.18);border-radius:8px;overflow:hidden}
+.bar .t i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:8px}
+.bar .v{font-family:var(--f-d);font-size:1.6rem;text-align:right;white-space:nowrap}
+@media (max-width:600px){.bar{grid-template-columns:1fr 6rem}.bar .t{grid-column:1/3;grid-row:2}}
+
+/* Hotel */
+.levels{display:grid;gap:6px;max-width:560px}
+.lv{display:grid;grid-template-columns:4.2rem 1fr;align-items:center;gap:.8rem;background:var(--c);color:var(--hueso);border-radius:10px;padding:.35rem .9rem;transform-origin:bottom}
+.play .lv{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scaleY(.4)}to{opacity:1;transform:none}}
+.lv b{font-family:var(--f-d);font-weight:400;font-size:1.35rem}
+.rooms{display:flex;align-items:center;gap:1.2rem}
+.rooms div{display:grid;gap:.15rem}
+.rooms b{font-family:var(--f-d);font-weight:300;font-size:clamp(2.6rem,4.4vw,4rem);line-height:1;color:var(--oro)}
+.rooms i{font-style:normal;font-size:2.4rem;opacity:.6}
+.lift{object-position:50% 40%;filter:brightness(1.6) saturate(1.1)}
+
+/* Espacios */
+.units{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.units div,.area div{display:grid;gap:.1rem;border-top:4px solid var(--ocre);padding-top:.5rem}
+.units b{font-family:var(--f-d);font-weight:300;font-size:clamp(2.4rem,4vw,3.6rem);line-height:1;color:var(--terracota)}
+.area{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.area b{font-family:var(--f-d);font-weight:300;font-size:clamp(2rem,3.4vw,3rem);line-height:1.05;white-space:nowrap}
+.plan{margin:0;position:relative;background:#fff;border-radius:22px;padding:1rem;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.plan img{width:100%;max-height:58vh;object-fit:contain}
+.plan figcaption{font-size:.85rem;opacity:.6;padding-top:.3rem}
+.tagp{position:absolute;background:var(--noche);color:var(--hueso);font-weight:700;font-size:.95rem;padding:.4rem .8rem;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tagp.p1{left:14%;top:48%}.tagp.p2{right:3%;top:42%}.tagp.p3{left:46%;top:70%}
+
+/* Mezcla */
+.mixwrap{display:grid;grid-template-columns:1.25fr .75fr;gap:2.4rem;align-items:center}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.dots i{aspect-ratio:1;border-radius:10px;background:var(--c)}
+.play .dots i{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+
+/* Beneficios */
+.bens{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.bn{background:#fff;border-radius:18px;padding:1.1rem 1.2rem;display:grid;gap:.35rem;align-content:start;box-shadow:0 10px 30px rgba(60,40,20,.08)}
+.bn em{font-style:normal;font-family:var(--f-d);font-size:1.5rem;color:var(--terracota)}
+.bn b{font-family:var(--f-d);font-weight:400;font-size:1.45rem;line-height:1.1}
+.bn span{opacity:.78;font-size:1rem}
+@media (max-width:860px){.bens{grid-template-columns:1fr 1fr}}
+
+/* Renta */
+.split3{display:grid;grid-template-columns:1.35fr .65fr;gap:2rem;align-items:center}
+.chips{display:grid;gap:1rem}
+.chip{background:var(--terracota);border-radius:18px;padding:1.1rem 1.3rem;display:grid;gap:.2rem}
+.chip:nth-child(2){background:var(--mar)}
+.chip b{font-family:var(--f-d);font-weight:400;font-size:1.45rem;line-height:1.15}
+.chip span{opacity:.9}
+
+/* Calendario */
+.track{position:relative;height:150px;margin:2.6rem 0 1rem}
+.track::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;border-radius:999px;background:rgba(127,110,90,.2)}
+.track .fill{position:absolute;left:0;top:0;height:22px;width:89.5%;border-radius:999px;background:linear-gradient(90deg,var(--olivo),var(--ocre),var(--terracota));transform-origin:left}
+.play .track .fill{animation:grow 3.6s .8s cubic-bezier(.3,.6,.3,1) both}
+.track .m{position:absolute;top:-8px;transform:translateX(-50%);display:grid;justify-items:center;text-align:center;gap:.15rem;width:11rem}
+.track .m::before{content:"";width:38px;height:38px;border-radius:50%;background:var(--cal);border:6px solid var(--terracota);margin-bottom:.4rem}
+.track .m b{font-family:var(--f-d);font-weight:300;font-size:clamp(2.4rem,4vw,3.6rem);line-height:1;color:var(--terracota)}
+.track .m small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+.track .m span{font-size:.95rem;opacity:.8}
+.track .m:last-child{transform:translateX(-80%)}
+
+/* Controles */
+.dock{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:grid;gap:.4rem;justify-items:center;width:max-content;max-width:96vw}
+.ctl{display:flex;gap:.3rem;background:rgba(31,42,36,.92);color:var(--hueso);padding:.35rem;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);backdrop-filter:blur(6px)}
+.ctl button{font:700 .9rem var(--f-t);color:inherit;background:transparent;border:0;border-radius:999px;padding:.65rem 1rem;cursor:pointer;white-space:nowrap}
+.ctl button.on{background:var(--terracota)}
+.ctl .vo{display:none}
+body.video .ctl .vo{display:inline-block}
+body.video .ctl .so{display:none}
+.chaps{display:none;gap:4px;background:rgba(31,42,36,.85);padding:.3rem;border-radius:999px;flex-wrap:wrap;justify-content:center}
+body.video .chaps{display:flex}
+.chaps button{font:600 .78rem var(--f-t);color:var(--hueso);background:transparent;border:0;border-radius:999px;padding:.4rem .7rem;cursor:pointer;position:relative;overflow:hidden;opacity:.7}
+.chaps button.on{opacity:1;background:rgba(255,255,255,.14)}
+.chaps button i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--oro)}
+@media (max-width:700px){.chaps button{padding:.35rem .45rem;font-size:.7rem}.ctl button{padding:.55rem .7rem}}
+
+/* Modo video */
+body.video{overflow:hidden}
+body.video .scene{position:fixed;inset:0;min-height:0;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s;overflow-y:auto;z-index:10}
+body.video .scene.active{opacity:1;visibility:visible}
+.sub{display:none;position:fixed;z-index:25;left:50%;transform:translateX(-50%);width:max-content;bottom:calc(env(safe-area-inset-bottom,0px) + 112px);max-width:min(980px,92vw);background:rgba(20,20,18,.8);color:#fff;font-size:clamp(1rem,1.7vw,1.3rem);padding:.7rem 1.2rem;border-radius:12px;text-align:center}
+body.video.subs .sub{display:block}
+.prog{display:none;position:fixed;z-index:26;left:0;right:0;top:0;height:6px;background:rgba(127,110,90,.3)}
+.prog i{display:block;height:100%;width:0;background:var(--terracota);transition:width .25s linear}
+body.video .prog{display:block}
+body.video .top{display:none}
+/* Render a MP4: sin controles, subtítulos más abajo */
+body.render .sub{bottom:40px;max-width:1500px}
+body.render .scene{padding-block:4.2rem 8rem}
+
+/* Reloj: mantiene la escena animada 5,5 s para que los contadores terminen en el render */
+.clk{position:absolute;width:0;height:0;overflow:hidden}
+.play .clk{animation:clk 5.5s linear both}
+@keyframes clk{from{opacity:0}to{opacity:.01}}
+
+
+.stats.three{grid-template-columns:repeat(3,1fr)}
+.stat span strong{display:block;font-family:var(--f-d);font-weight:400;font-size:1.35rem;margin-bottom:.2rem}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.duo .pic{height:clamp(160px,24vh,260px)}
+.dark .bn{background:var(--noche2);box-shadow:none}
+.dark .bn em{color:var(--oro)}
+.chips.one .chip{background:var(--mar);color:var(--hueso)}
+.chip{color:var(--hueso)}
+.track .m b .num{font-size:inherit;opacity:1;color:inherit;font-family:inherit}
+.track.pay .m:first-of-type{transform:translateX(-30%)}
+.track.pay .m:last-child{transform:translateX(-85%)}
+.dotbox{display:grid;gap:1rem}
+.dots.ten{grid-template-columns:repeat(10,1fr);gap:9px}
+.dots.ten i{border-radius:8px}
+.lg{display:flex;align-items:center;gap:.6rem;font-weight:700;margin:0}
+.lg i{width:1.1rem;height:1.1rem;border-radius:4px;display:inline-block}
+@media (max-width:860px){.stats.three{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.dots.ten{gap:5px}}
+
+</style>
+</head>
+<body>
+<header class="top"><a href="es.html">← Volver a Vista Kaelo</a><a href="video.html" lang="en">EN</a></header>
+<div class="prog" id="prog" aria-hidden="true"><i></i></div>
+<main>
+<section class="scene dark cover" id="c1" data-chap="Inicio" data-dur="14.8" data-audio="kaelo-video/audio-es/v01.m4a" data-say="Bienvenido a Vista Kaelo: cincuenta cabañas privadas sobre una colina frente al Pacífico, a minutos de Playa Venao, en la península de Azuero. En dos minutos, todo lo que necesita saber para elegir la suya.">
+<i class="clk" aria-hidden="true"></i>
+  <img class="bg kb" src="kaelo-video/img/hero-c.jpg" alt="">
+  <div class="wrap cover-in">
+    <p class="k up">Playa Venao · Península de Azuero · Panamá</p>
+    <h1 class="brand up d1">VISTA KAELO</h1>
+    <p class="tag up d2">50 CABAÑAS PRIVADAS</p>
+    <p class="say up d3">Guía para compradores: todo lo que necesita para elegir su cabaña, en dos minutos.</p>
+    <div class="cta up d4"><button class="btn main" id="playBtn" type="button">▶ Ver el video</button><a class="btn" href="#c2">Explorar a mi ritmo</a></div>
+  </div>
+  <span class="credit">Imagen ilustrativa · Tipo C</span>
+</section>
+<section class="scene " id="c2" data-chap="Ubicación" data-dur="12.3" data-audio="kaelo-video/audio-es/v02.m4a" data-say="Venao, sin el ruido de Venao. Una vida privada en la colina, a pocos minutos de las olas, en uno de los corredores de surf y bienestar más queridos de Centroamérica.">
+<i class="clk" aria-hidden="true"></i>
+  <span class="idx">02</span>
+  <div class="wrap split2">
+    <div class="col">
+      <p class="k up">Ubicación</p>
+      <h2 class="mid up d1">Venao, <em class="hl">sin el ruido</em> de Venao</h2>
+      <ul class="pts">
+        <li class="up d2"><b>A minutos de las olas</b><span>Playa Venao, una de las playas de surf más conocidas de Panamá.</span></li>
+        <li class="up d3"><b>En una colina frente al Pacífico</b><span>Vistas, brisa y privacidad, lejos del frente de playa concurrido.</span></li>
+        <li class="up d4"><b>Un corredor de surf y bienestar</b><span>Cañas, Los Santos · Península de Azuero.</span></li>
+      </ul>
+    </div>
+    <figure class="pic tall up d2"><img class="kb2" src="kaelo-video/img/wellness.jpg" alt=""><figcaption>Imagen ilustrativa · bienestar</figcaption></figure>
+  </div>
+</section>
+<section class="scene " id="c3" data-chap="Comunidad" data-dur="15.6" data-audio="kaelo-video/audio-es/v03.m4a" data-say="Solo cincuenta casas comparten la colina. Baja densidad, espacio y silencio, con casa club y piscina, área de bienestar, yoga, jardines, cowork y recepción pensados para cincuenta familias.">
+<i class="clk" aria-hidden="true"></i>
+  <span class="idx">03</span>
+  <div class="wrap">
+    <p class="k up">La comunidad</p>
+    <h2 class="mid up d1">Solo <em class="hl">50 casas</em> comparten la colina</h2>
+    <figure class="pic wide up d2"><img class="kb2" src="kaelo-video/img/club.jpg" alt=""><figcaption>Imagen ilustrativa · casa club y piscina</figcaption></figure>
+    <div class="bens"><div class="bn pop" style="animation-delay:0.90s"><em>01</em><b>Casa club y piscina</b><span>El corazón social de la colina.</span></div><div class="bn pop" style="animation-delay:1.30s"><em>02</em><b>Bienestar y yoga</b><span>Bienestar diario, a pasos de casa.</span></div><div class="bn pop" style="animation-delay:1.70s"><em>03</em><b>Jardines</b><span>Paisaje nativo y espacio abierto.</span></div><div class="bn pop" style="animation-delay:2.10s"><em>04</em><b>Cowork y recepción</b><span>Trabajo remoto, con servicio en sitio.</span></div></div>
+  </div>
+</section>
+<section class="scene " id="c4" data-chap="Cabañas" data-dur="15.3" data-audio="kaelo-video/audio-es/v04.m4a" data-say="Elija entre tres tipos. Veinte cabañas de una habitación, de unos setenta y seis metros cuadrados; veinte de dos habitaciones, de unos noventa y cinco; y solo diez de las más grandes, de poco más de cien.">
+<i class="clk" aria-hidden="true"></i>
+  <span class="idx">04</span>
+  <div class="wrap">
+    <p class="k up">Tres tipos de cabaña</p>
+    <h2 class="mid up d1">Elija <em class="hl">su tamaño</em></h2>
+    <div class="stats three">
+      <div class="stat up d2"><b><span class="num" data-count="20" data-delay="200">20</span></b><span><strong>Tipo A · 1 habitación</strong><br>75–79 m² · desde unos US$207 mil</span></div>
+      <div class="stat up d3"><b><span class="num" data-count="20" data-delay="500">20</span></b><span><strong>Tipo B · 2 habitaciones</strong><br>93–96 m² · desde unos US$256 mil</span></div>
+      <div class="stat up d4"><b><span class="num" data-count="10" data-delay="800">10</span></b><span><strong>Tipo C · la más grande</strong><br>100,65 m² · desde unos US$277 mil</span></div>
+    </div>
+    <div class="duo up d5">
+      <figure class="pic"><img class="kb2" src="kaelo-video/img/tipo-a.jpg" alt=""><figcaption>Imagen ilustrativa · Tipo A</figcaption></figure>
+      <figure class="pic"><img class="kb2" src="kaelo-video/img/tipo-b.jpg" alt=""><figcaption>Imagen ilustrativa · Tipo B</figcaption></figure>
+    </div>
+    <p class="src up d6">Precios de preventa por tipo, en dólares. El área total incluye la terraza.</p>
+  </div>
+</section>
+<section class="scene dark" id="c5" data-chap="Precio" data-dur="14.4" data-audio="kaelo-video/audio-es/v05.m4a" data-say="En preventa, las cabañas empiezan en unos doscientos siete mil dólares. El precio por metro cuadrado sube en cada fase, de dos mil quinientos a tres mil trescientos dólares. Quien decide primero, paga menos.">
+<i class="clk" aria-hidden="true"></i>
+  <span class="idx">05</span>
+  <div class="wrap">
+    <p class="k up">Precio de preventa</p>
+    <h2 class="mid up d1">Desde US$<span class="num" data-count="207" data-delay="200">207</span> mil <small>en preventa</small></h2>
+    <div class="split3">
+      <div class="bars"><p class="k">Precio por m² según fase</p><div class="bar up d2"><span>Fase 1</span><span class="t"><i class="grow" style="--w:76%;--c:var(--olivo);animation-delay:0.60s"></i></span><span class="v">US$2.500</span></div><div class="bar up d3"><span>Fase 2</span><span class="t"><i class="grow" style="--w:83%;--c:var(--ocre);animation-delay:0.90s"></i></span><span class="v">US$2.750</span></div><div class="bar up d4"><span>Fase 3</span><span class="t"><i class="grow" style="--w:91%;--c:#E0805A;animation-delay:1.20s"></i></span><span class="v">US$3.000</span></div><div class="bar up d5"><span>Fase 4</span><span class="t"><i class="grow" style="--w:100%;--c:var(--terracota);animation-delay:1.50s"></i></span><span class="v">US$3.300</span></div></div>
+      <div class="chips">
+        <div class="chip pop" style="animation-delay:2.2s"><b>Quien decide primero, paga menos</b><span>El precio sube en cada fase de venta</span></div>
+        <div class="chip pop" style="animation-delay:2.7s"><b>Cerca del umbral de residencia</b><span>Consulte las opciones de residencia por inversión</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="scene " id="c6" data-chap="Pagos" data-dur="14.4" data-audio="kaelo-video/audio-es/v06.m4a" data-say="Los pagos acompañan la obra: diez por ciento a la firma, diez al iniciar la construcción, diez seis meses después y setenta por ciento a la entrega, prevista para el tercer trimestre de 2030.">
+<i class="clk" aria-hidden="true"></i>
+  <span class="idx">06</span>
+  <div class="wrap">
+    <p class="k up">Plan de pagos</p>
+    <h2 class="mid up d1">Los pagos <em class="hl">acompañan la obra</em></h2>
+    <div class="track pay"><i class="fill grow" style="width:96%"></i><div class="m up d2" style="left:4%"><b><span class="num" data-count="10" data-delay="400">10</span>%</b><small>Firma</small><span>reserva su cabaña</span></div><div class="m up d3" style="left:30%"><b><span class="num" data-count="10" data-delay="1100">10</span>%</b><small>Inicio de obra</small><span>previsto T3 2028</span></div><div class="m up d4" style="left:56%"><b><span class="num" data-count="10" data-delay="1800">10</span>%</b><small>Seis meses después</small><span>durante la obra</span></div><div class="m up d5" style="left:96%"><b><span class="num" data-count="70" data-delay="2500">70</span>%</b><small>Entrega</small><span>prevista T3 2030</span></div></div>
+    <p class="say up d6">El 70% se paga a la entrega. Paquete de mobiliario opcional con su propio calendario de pagos.</p>
+  </div>
+</section>
+<section class="scene " id="c7" data-chap="Tranquilidad" data-dur="15.3" data-audio="kaelo-video/audio-es/v07.m4a" data-say="Pensada para sentirse segura. Diseño estructural bajo el código de Panamá con revisión independiente, supervisión externa de obra y un plan de agua y energía solar propias, todo respaldado con documentos que usted puede revisar.">
+<i class="clk" aria-hidden="true"></i>
+  <span class="idx">07</span>
+  <div class="wrap">
+    <p class="k up">Tranquilidad</p>
+    <h2 class="mid up d1">Pensada para <em class="hl">sentirse segura</em></h2>
+    <div class="bens"><div class="bn pop" style="animation-delay:0.70s"><em>01</em><b>Diseño estructural</b><span>Bajo el código de Panamá, con revisión independiente.</span></div><div class="bn pop" style="animation-delay:1.15s"><em>02</em><b>Supervisión externa</b><span>Obra revisada por un tercero.</span></div><div class="bn pop" style="animation-delay:1.60s"><em>03</em><b>Agua propia</b><span>Un plan de suministro de agua para la comunidad.</span></div><div class="bn pop" style="animation-delay:2.05s"><em>04</em><b>Energía solar</b><span>Generación prevista en sitio.</span></div></div>
+    <div class="chips one"><div class="chip pop" style="animation-delay:2.7s"><b>Respaldado con documentos que usted puede revisar</b><span>Pida los informes estructural y de agua antes de firmar</span></div></div>
+  </div>
+</section>
+<section class="scene dark" id="c8" data-chap="Programa Resort" data-dur="13.8" data-audio="kaelo-video/audio-es/v08.m4a" data-say="Y cuando usted no esté, el Programa Kaelo Resort puede rentar su cabaña como hospedaje. Usted recibe una participación en la renta. Es opcional, empieza con la entrega y no promete un rendimiento fijo.">
+<i class="clk" aria-hidden="true"></i>
+  <span class="idx">08</span>
+  <div class="wrap split2">
+    <div class="col">
+      <p class="k up">Opcional · Programa Kaelo Resort</p>
+      <h2 class="mid up d1">Su cabaña trabaja <em class="hl">cuando usted no está</em></h2>
+      <ul class="pts">
+        <li class="up d2"><b>Gestionada como hospedaje</b><span>La administración del proyecto la renta a huéspedes.</span></li>
+        <li class="up d3"><b>Una participación en la renta</b><span>Usted recibe un porcentaje de lo que genera su cabaña.</span></li>
+        <li class="up d4"><b>Opcional, desde la entrega</b><span>No se promete un rendimiento fijo ni garantizado.</span></li>
+      </ul>
+    </div>
+    <figure class="pic tall up d2"><img class="kb2" src="kaelo-video/img/recepcion.jpg" alt=""><figcaption>Imagen ilustrativa · recepción</figcaption></figure>
+  </div>
+</section>
+<section class="scene dark" id="c9" data-chap="Disponibilidad" data-dur="12.3" data-audio="kaelo-video/audio-es/v09.m4a" data-say="Hoy las cincuenta cabañas están disponibles. La obra arranca cuando se reserven las primeras veintiocho, así que quien llega primero elige las mejores vistas y el mejor precio de fase.">
+<i class="clk" aria-hidden="true"></i>
+  <span class="idx">09</span>
+  <div class="wrap mixwrap">
+    <div class="col" style="display:grid;gap:1.4rem">
+      <p class="k up">Disponibilidad</p>
+      <h2 class="mid up d1"><em class="hl"><span class="num" data-count="50" data-delay="200">50</span></em> de 50 cabañas disponibles</h2>
+      <p class="say up d2">La obra arranca cuando se reserven las primeras 28. Quien llega primero elige las mejores vistas y el mejor precio de fase.</p>
+      <figure class="pic wide up d3"><img class="kb2" src="kaelo-video/img/masterplan.jpg" alt=""><figcaption>Plan maestro revisado · 50 cabañas</figcaption></figure>
+    </div>
+    <div class="dotbox up d2"><div class="dots ten"><i style="--c:var(--oro);animation-delay:0.500s"></i><i style="--c:var(--oro);animation-delay:0.535s"></i><i style="--c:var(--oro);animation-delay:0.570s"></i><i style="--c:var(--oro);animation-delay:0.605s"></i><i style="--c:var(--oro);animation-delay:0.640s"></i><i style="--c:var(--oro);animation-delay:0.675s"></i><i style="--c:var(--oro);animation-delay:0.710s"></i><i style="--c:var(--oro);animation-delay:0.745s"></i><i style="--c:var(--oro);animation-delay:0.780s"></i><i style="--c:var(--oro);animation-delay:0.815s"></i><i style="--c:var(--oro);animation-delay:0.850s"></i><i style="--c:var(--oro);animation-delay:0.885s"></i><i style="--c:var(--oro);animation-delay:0.920s"></i><i style="--c:var(--oro);animation-delay:0.955s"></i><i style="--c:var(--oro);animation-delay:0.990s"></i><i style="--c:var(--oro);animation-delay:1.025s"></i><i style="--c:var(--oro);animation-delay:1.060s"></i><i style="--c:var(--oro);animation-delay:1.095s"></i><i style="--c:var(--oro);animation-delay:1.130s"></i><i style="--c:var(--oro);animation-delay:1.165s"></i><i style="--c:var(--oro);animation-delay:1.200s"></i><i style="--c:var(--oro);animation-delay:1.235s"></i><i style="--c:var(--oro);animation-delay:1.270s"></i><i style="--c:var(--oro);animation-delay:1.305s"></i><i style="--c:var(--oro);animation-delay:1.340s"></i><i style="--c:var(--oro);animation-delay:1.375s"></i><i style="--c:var(--oro);animation-delay:1.410s"></i><i style="--c:var(--oro);animation-delay:1.445s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:1.480s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:1.515s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:1.550s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:1.585s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:1.620s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:1.655s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:1.690s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:1.725s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:1.760s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:1.795s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:1.830s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:1.865s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:1.900s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:1.935s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:1.970s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:2.005s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:2.040s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:2.075s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:2.110s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:2.145s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:2.180s"></i><i style="--c:rgba(240,233,220,.35);animation-delay:2.215s"></i></div><p class="lg"><i style="background:var(--oro)"></i>Primeras 28 · arranca la obra</p></div>
+  </div>
+</section>
+<section class="scene dark cover end" id="c10" data-chap="Visita" data-dur="7.1" data-audio="kaelo-video/audio-es/v10.m4a" data-say="Agende una visita a la colina o una videollamada, y encuentre su lugar en Vista Kaelo.">
+<i class="clk" aria-hidden="true"></i>
+  <img class="bg kb" src="kaelo-video/img/interior-c.jpg" alt="">
+  <div class="wrap cover-in">
+    <p class="k up">Siguiente paso</p>
+    <h2 class="big up d1">Agende su <em class="hl">visita</em></h2>
+    <p class="say up d2">Recorra la colina en persona, o conéctese por videollamada desde donde esté.</p>
+    <ul class="check up d3">
+      <li>Conozca el terreno, las vistas y los planos</li>
+      <li>Reciba la lista de precios y el plan de pagos</li>
+      <li>Reserve su cabaña en la fase actual</li>
+    </ul>
+    <p class="brandline up d4">VISTA KAELO · un proyecto Dekel</p>
+  </div>
+</section>
+</main>
+<p class="sub" id="sub" aria-live="polite"></p>
+<nav class="dock" aria-label="Controles">
+  <div class="chaps" id="chaps" aria-label="Capítulos"></div>
+  <div class="ctl">
+    <button type="button" class="so" id="dPlay">▶ Ver el video</button>
+    <button type="button" class="vo" id="dPrev" aria-label="Escena anterior">◀</button>
+    <button type="button" class="vo" id="dPause">❚❚ Pausa</button>
+    <button type="button" class="vo" id="dNext" aria-label="Escena siguiente">▶</button>
+    <button type="button" class="vo on" id="dVoice" aria-pressed="true">Audio: sí</button>
+    <button type="button" class="vo on" id="dSubs" aria-pressed="true">Subtítulos</button>
+    <button type="button" class="vo" id="dExit">Salir</button>
+  </div>
+</nav>
+<script>
+(function(){
+  var T={"title": "Vista Kaelo · Video para compradores", "play": "▶ Ver el video", "pause": "❚❚ Pausa", "resume": "▶ Seguir", "audio": "Audio", "yes": "sí", "no": "no", "subs": "Subtítulos", "exit": "Salir", "prev": "Escena anterior", "next": "Escena siguiente", "back": "← Volver a Vista Kaelo", "backhref": "es.html", "other": "EN", "otherhref": "video.html", "chap": "Capítulos"};
+  var scenes=[].slice.call(document.querySelectorAll('.scene'));
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lang=document.documentElement.lang;
+  document.body.classList.add('subs');
+  function fmt(v,dec){ return v.toLocaleString(lang==='es'?'es-ES':'en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec,useGrouping:'always'}); }
+  // Contadores deterministas: __tick(ms) fija cada contador de la escena activa según el tiempo.
+  function setCounts(sc,ms){ sc.querySelectorAll('[data-count]').forEach(function(el){
+    var to=+el.dataset.count, dec=+(el.dataset.dec||0), d=+(el.dataset.delay||0)+250, p=Math.max(0,Math.min(1,(ms-d)/1600));
+    if(reduce) p=1; var e=1-Math.pow(1-p,3); var v=to*e; v=dec?Math.round(v*10)/10:Math.round(v); el.textContent=fmt(v,dec); }); }
+  window.__tick=function(ms){ var s=document.querySelector('.scene.active')||scenes[0]; setCounts(s,ms); };
+  function count(sc){ var t0=performance.now(); setCounts(sc,0); (function f(){ var ms=performance.now()-t0; setCounts(sc,ms); if(ms<5000) requestAnimationFrame(f); })(); }
+  function replay(sc){ clearTimeout(sc._t); sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play'); count(sc); }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && !document.body.classList.contains('video') && !e.target.dataset.done){ e.target.dataset.done=1; replay(e.target);} }); },{threshold:.35});
+    scenes.forEach(function(s){ io.observe(s); });
+  }
+  // Capítulos
+  var chaps=document.getElementById('chaps');
+  scenes.forEach(function(s,k){ var b=document.createElement('button'); b.type='button'; b.textContent=s.dataset.chap||(k+1); b.setAttribute('aria-label',(k+1)+'. '+(s.dataset.chap||'')); b.appendChild(document.createElement('i')); b.addEventListener('click',function(){ if(!document.body.classList.contains('video')) start(k); else show(k); }); chaps.appendChild(b); });
+  var cb=[].slice.call(chaps.children);
+  // Modo video
+  var i=0, timer=null, paused=false, t=0, voice=true, sub=document.getElementById('sub'), prog=document.querySelector('#prog i');
+  var total=scenes.reduce(function(a,s){return a+(+s.dataset.dur||8);},0);
+  var audio=new Audio(); audio.preload='auto';
+  function speak(){ try{ audio.pause(); if(!voice) return; var src=scenes[i].dataset.audio; if(!src) return; audio.src=src; audio.currentTime=0; var pr=audio.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){} }
+  function elapsed(){ var a=0; for(var k=0;k<i;k++) a+=(+scenes[k].dataset.dur||8); return a; }
+  function show(n){ scenes[i].classList.remove('active'); i=Math.max(0,Math.min(scenes.length-1,n)); t=0; var s=scenes[i]; s.classList.add('active'); s.scrollTop=0; replay(s); sub.textContent=s.dataset.say||''; cb.forEach(function(b,k){ b.classList.toggle('on',k===i); b.querySelector('i').style.width=k<i?'100%':'0'; }); speak(); }
+  function tick(){ if(paused) return; var d=+scenes[i].dataset.dur||8;
+    if(voice && audio.src && !audio.paused && !audio.ended && audio.duration){ t=Math.min(audio.currentTime, d-1.2); } else { t+=0.25; }
+    if(voice && audio.ended) t=Math.max(t+0.25, d-1.2);
+    prog.style.width=((elapsed()+t)/total*100)+'%'; cb[i].querySelector('i').style.width=Math.min(100,t/d*100)+'%';
+    if(t>=d){ if(i<scenes.length-1) show(i+1); else pause(true); } }
+  function start(n){ document.body.classList.add('video'); scenes.forEach(function(s){s.classList.remove('active');}); i=0; show(n||0); paused=false; setPauseLabel(); clearInterval(timer); timer=setInterval(tick,250); }
+  function stop(){ clearInterval(timer); document.body.classList.remove('video'); scenes.forEach(function(s){s.classList.remove('active');}); try{audio.pause();}catch(e){} scenes[i].scrollIntoView(); }
+  function pause(p){ paused=p; setPauseLabel(); try{ if(p) audio.pause(); else if(voice && audio.src && !audio.ended) audio.play().catch(function(){}); }catch(e){} }
+  function setPauseLabel(){ document.getElementById('dPause').textContent=paused?T.resume:T.pause; }
+  document.getElementById('playBtn').addEventListener('click',function(){ start(0); });
+  document.getElementById('dPlay').addEventListener('click',function(){ start(0); });
+  document.getElementById('dExit').addEventListener('click',stop);
+  document.getElementById('dPause').addEventListener('click',function(){ pause(!paused); });
+  document.getElementById('dNext').addEventListener('click',function(){ show(i+1); });
+  document.getElementById('dPrev').addEventListener('click',function(){ show(i-1); });
+  var vb=document.getElementById('dVoice');
+  vb.addEventListener('click',function(){ voice=!voice; vb.setAttribute('aria-pressed',voice); vb.textContent=T.audio+': '+(voice?T.yes:T.no); vb.classList.toggle('on',voice); if(voice) speak(); else try{audio.pause();}catch(e){} });
+  var sb=document.getElementById('dSubs');
+  sb.addEventListener('click',function(){ var on=document.body.classList.toggle('subs'); sb.setAttribute('aria-pressed',on); sb.classList.toggle('on',on); });
+  document.addEventListener('keydown',function(e){ if(!document.body.classList.contains('video')) return;
+    if(e.key==='ArrowRight') show(i+1); else if(e.key==='ArrowLeft') show(i-1); else if(e.key===' '){ e.preventDefault(); pause(!paused);} else if(e.key==='Escape') stop(); });
+  if(location.hash==='#play') start(0);
+})();
+
+</script>
+</body>
+</html>
